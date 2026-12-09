@@ -215,6 +215,14 @@
             transform: translateY(-4px);
             box-shadow: 0 12px 40px rgba(124,92,252,0.12), 0 4px 12px rgba(0,0,0,0.3);
         }
+        .skill-card:focus-visible {
+            outline: 2px solid #7C5CFC;
+            outline-offset: 4px;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(124,92,252,0.12), 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .skill-card:focus-visible::before { opacity: 1; }
+        .skill-card:focus-visible .skill-icon-glow { opacity: 0.3; }
         .skill-card .skill-icon-glow {
             position: absolute;
             width: 80px; height: 80px;
@@ -423,7 +431,7 @@
         </div>
     </header>
 
-    <!-- ============ HERO ============ -->
+    <!--  HERO -->
     <section id="home" class="relative min-h-screen flex flex-col justify-center px-6 md:px-10 pt-32 pb-20 max-w-7xl mx-auto overflow-hidden">
 
         <div class="orb-field">
@@ -442,7 +450,7 @@
         </div>
 
         <h1 class="relative z-10 font-display font-bold text-[13vw] md:text-[7.2vw] leading-[0.95] tracking-tight" id="hero-heading">
-            <div class="char-wrap"><span class="char glitch-text" id="hero-name" data-hero-line data-scramble>{{ $admin?->name }}</span></div>
+            <div class="char-wrap"><span class="char glitch-text" id="hero-name" data-hero-line data-scramble">{{ $admin?->name ?? "Backend Developer" }}</span></div>
         </h1>
 
         <div class="relative z-10 mt-8 max-w-2xl opacity-0" data-hero-fade>
@@ -670,7 +678,7 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-5">
                 @forelse($skills as $skill)
-                    <div class="skill-card reveal-up rounded-2xl bg-surface/80 backdrop-blur-sm p-5 md:p-6 flex flex-col items-center text-center gap-3 group">
+                    <div class="skill-card reveal-up rounded-2xl bg-surface/80 backdrop-blur-sm p-5 md:p-6 flex flex-col items-center text-center gap-3 group [role="button"] [tabindex="0"]">
                         {{-- Glow behind icon --}}
                         <div class="skill-icon-glow bg-signal top-2 left-1/2 -translate-x-1/2"></div>
 
@@ -810,9 +818,7 @@
         const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
-        /* ---------------------------------------------------------
-           0. PRELOADER — Barba.js style intro animation
-        --------------------------------------------------------- */
+        /* 0. PRELOADER — Barba.js style intro animation */
         const preloader = document.getElementById('preloader');
         const preloaderFill = document.getElementById('preloader-fill');
         const preloaderDots = document.getElementById('preloader-dots');
@@ -857,9 +863,7 @@
             initPageAnimations();
         }
 
-        /* ---------------------------------------------------------
-           0b. BARBA.JS — Page transitions
-        --------------------------------------------------------- */
+        /* 0b. BARBA.JS — Page transitions */
         if (typeof barba !== 'undefined') {
             barba.init({
                 transitions: [{
@@ -884,9 +888,9 @@
             });
         }
 
-        /* ---------------------------------------------------------
+        /* 
            0c. LENIS — Butter-smooth scrolling
-        --------------------------------------------------------- */
+         */
         let lenis;
         if (!prefersReduced) {
             lenis = new Lenis({
@@ -910,9 +914,7 @@
 
         function initPageAnimations() {
 
-        /* ---------------------------------------------------------
-           0d. SCROLL PROGRESS BAR
-        --------------------------------------------------------- */
+        /* 0d. SCROLL PROGRESS BAR */
         const progressBar = document.getElementById('scroll-progress');
         if (progressBar) {
             gsap.to(progressBar, {
@@ -922,9 +924,7 @@
             });
         }
 
-        /* ---------------------------------------------------------
-           0e. HEADER HIDE/SHOW ON SCROLL
-        --------------------------------------------------------- */
+        /* 0e. HEADER HIDE/SHOW ON SCROLL */
         const header = document.getElementById('main-header');
         if (header) {
             let lastScroll = 0;
@@ -945,9 +945,9 @@
             });
         }
 
-        /* ---------------------------------------------------------
+        /* 
            1. CUSTOM MAGNETIC CURSOR + TRAILING PARTICLES
-        --------------------------------------------------------- */
+         */
         if (!isTouch && !prefersReduced) {
             const dot = document.getElementById('cursor-dot');
             const ring = document.getElementById('cursor-ring');
@@ -995,9 +995,7 @@
                 });
         }
 
-        /* ---------------------------------------------------------
-           1b. REACTBITS-STYLE FLOATING PARTICLES
-        --------------------------------------------------------- */
+        /* 1b. REACTBITS-STYLE FLOATING PARTICLES */
         if (!prefersReduced) {
             const particlesContainer = document.getElementById('particles-container');
             if (particlesContainer) {
@@ -1029,9 +1027,7 @@
             }
         }
 
-        /* ---------------------------------------------------------
-           2. HERO SPLIT-TEXT REVEAL
-        --------------------------------------------------------- */
+        /* 2. HERO SPLIT-TEXT REVEAL */
         const heroLine = document.querySelector('[data-hero-line]');
         if (heroLine) {
             const words = heroLine.textContent.trim().split(' ');
@@ -1060,9 +1056,7 @@
         });
         gsap.set('[data-hero-fade]', { y: 20 });
 
-        /* ---------------------------------------------------------
-           2b. TYPED.JS — Hero title typing effect
-        --------------------------------------------------------- */
+        /* 2b. TYPED.JS — Hero title typing effect */
         const typedOutput = document.getElementById('typed-output');
         if (typedOutput && typeof Typed !== 'undefined') {
             new Typed('#typed-output', {
@@ -1083,9 +1077,7 @@
             });
         }
 
-        /* ---------------------------------------------------------
-           2c. HERO SCRAMBLE-TEXT ON HOVER
-        --------------------------------------------------------- */
+        /* 2c. HERO SCRAMBLE-TEXT ON HOVER */
         const scrambleTarget = document.getElementById('hero-name');
         if (scrambleTarget && !isTouch) {
             const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -1112,9 +1104,7 @@
             });
         }
 
-        /* ---------------------------------------------------------
-           2d. AMBIENT FLOATING ORBS
-        --------------------------------------------------------- */
+        /* 2d. AMBIENT FLOATING ORBS */
         if (!prefersReduced) {
             document.querySelectorAll('[data-orb]').forEach((orb, i) => {
                 gsap.to(orb, {
@@ -1137,9 +1127,7 @@
             });
         }
 
-        /* ---------------------------------------------------------
-           3. SCROLL REVEALS (sections, cards, timeline)
-        --------------------------------------------------------- */
+        /* 3. SCROLL REVEALS (sections, cards, timeline) */
         gsap.utils.toArray('.reveal-up').forEach((el) => {
             gsap.fromTo(el,
                 { y: 40, opacity: 0 },
@@ -1150,9 +1138,7 @@
             );
         });
 
-        /* ---------------------------------------------------------
-           3b. SECTION HEADING WORD-REVEAL (GSAP SplitText effect)
-        --------------------------------------------------------- */
+        /* 3b. SECTION HEADING WORD-REVEAL (GSAP SplitText effect) */
         document.querySelectorAll('[data-split-heading]').forEach((heading) => {
             const html = heading.innerHTML;
             // Split into HTML tags and text segments
@@ -1174,9 +1160,7 @@
             });
         });
 
-        /* ---------------------------------------------------------
-           3c. ABOUT IMAGE CURTAIN REVEAL
-        --------------------------------------------------------- */
+        /* 3c. ABOUT IMAGE CURTAIN REVEAL */
         const imgCover = document.querySelector('.img-reveal-cover');
         if (imgCover) {
             gsap.to(imgCover, {
@@ -1188,9 +1172,7 @@
             });
         }
 
-        /* ---------------------------------------------------------
-           3d. ABOUT IMAGE PARALLAX (ReactBits depth effect)
-        --------------------------------------------------------- */
+        /* 3d. ABOUT IMAGE PARALLAX (ReactBits depth effect) */
         document.querySelectorAll('[data-parallax-img]').forEach((img) => {
             gsap.to(img, {
                 yPercent: -10,
@@ -1204,9 +1186,7 @@
             });
         });
 
-        /* ---------------------------------------------------------
-           3e. NUMBER COUNT-UP
-        --------------------------------------------------------- */
+        /* 3e. NUMBER COUNT-UP */
         gsap.utils.toArray('[data-counter]').forEach((el) => {
             const target = parseFloat(el.getAttribute('data-target'));
             const counter = { val: 0 };
@@ -1219,9 +1199,7 @@
             });
         });
 
-        /* ---------------------------------------------------------
-           3f. TIMELINE VERTICAL FILL + DOT PULSE
-        --------------------------------------------------------- */
+        /* 3f. TIMELINE VERTICAL FILL + DOT PULSE */
         const timelineFill = document.getElementById('timeline-fill');
         const timelineWrap = document.querySelector('.experience .space-y-14');
         if (timelineFill && timelineWrap) {
@@ -1243,22 +1221,27 @@
             });
         });
 
-        /* ---------------------------------------------------------
-           3g. MARQUEE STRIP AUTO-SCROLL
-        --------------------------------------------------------- */
+        /* 3f. MARQUEE STRIP AUTO-SCROLL */
         const marquee = document.getElementById('marquee-track');
         if (marquee && !prefersReduced) {
-            gsap.to(marquee, {
+            const marqueeTl = gsap.to(marquee, {
                 xPercent: -50,
                 ease: 'none',
                 duration: 18,
                 repeat: -1,
             });
+
+            marquee.addEventListener('mouseenter', () => {
+                marqueeTl.pause();
+            });
+
+            marquee.addEventListener('mouseleave', () => {
+                marqueeTl.play();
+            });
         }
 
-        /* ---------------------------------------------------------
-           3h. PARALLAX BACKGROUND LAYERS (ReactBits depth)
-        --------------------------------------------------------- */
+        /* 
+           3h. PARALLAX BACKGROUND LAYERS (ReactBits depth) */
         if (!prefersReduced) {
             document.querySelectorAll('[data-parallax-speed]').forEach((layer) => {
                 const speed = parseFloat(layer.getAttribute('data-parallax-speed'));
@@ -1275,9 +1258,7 @@
             });
         }
 
-        /* ---------------------------------------------------------
-           4. SWIPER.JS — Project Carousel
-        --------------------------------------------------------- */
+        /* 4. SWIPER.JS — Project Carousel*/
         if (typeof Swiper !== 'undefined') {
             const projectSwiper = new Swiper('.project-swiper', {
                 effect: 'slide',
@@ -1320,9 +1301,7 @@
             });
         }
 
-        /* ---------------------------------------------------------
-           4b. 3D TILT ON CARDS (mouse-follow)
-        --------------------------------------------------------- */
+        /* 4b. 3D TILT ON CARDS (mouse-follow) */
         if (!isTouch && !prefersReduced) {
             document.querySelectorAll('.tilt-card').forEach((card) => {
                 const strength = 10;
@@ -1344,9 +1323,7 @@
             });
         }
 
-        /* ---------------------------------------------------------
-           5. SKILL CARDS — STAGGER REVEAL ON SCROLL
-        --------------------------------------------------------- */
+        /* 5. SKILL CARDS — STAGGER REVEAL ON SCROLL */
         gsap.utils.toArray('.skill-card').forEach((card, i) => {
             gsap.fromTo(card,
                 { opacity: 0, y: 30, scale: 0.9 },
@@ -1360,9 +1337,7 @@
             );
         });
 
-        /* ---------------------------------------------------------
-           6. MAGNETIC BUTTON EFFECT + RIPPLE ON CLICK
-        --------------------------------------------------------- */
+        /* 6. MAGNETIC BUTTON EFFECT + RIPPLE ON CLICK */
         if (!isTouch && !prefersReduced) {
             document.querySelectorAll('.magnetic').forEach((btn) => {
                 const strength = 0.4;
@@ -1398,9 +1373,7 @@
             });
         });
 
-        /* ---------------------------------------------------------
-           6b. CONTACT FORM INPUT FOCUS ANIMATIONS (GSAP)
-        --------------------------------------------------------- */
+        /* 6b. CONTACT FORM INPUT FOCUS ANIMATIONS (GSAP) */
         document.querySelectorAll('.input-field input, .textarea-field textarea').forEach((input) => {
             input.addEventListener('focus', () => {
                 gsap.to(input.closest('.input-line'), {
@@ -1418,18 +1391,14 @@
             });
         });
 
-        /* ---------------------------------------------------------
-           7. TOAST SLIDE-IN (success alert)
-        --------------------------------------------------------- */
+        /* 7. TOAST SLIDE-IN (success alert) */
         const toast = document.querySelector('[data-toast-in]');
         if (toast) {
             gsap.from(toast, { x: 60, opacity: 0, duration: 0.6, ease: 'power3.out' });
             gsap.to(toast, { opacity: 0, duration: 0.5, delay: 4, ease: 'power1.in' });
         }
 
-        /* ---------------------------------------------------------
-           8. MOBILE MENU TOGGLE (animated)
-        --------------------------------------------------------- */
+        /* 8. MOBILE MENU TOGGLE (animated) */
         const menuIcon = document.getElementById('menu-icon');
         const navbar = document.querySelector('.navbar');
         if (menuIcon && navbar) {
@@ -1456,9 +1425,7 @@
             });
         }
 
-        /* ---------------------------------------------------------
-           9. GSAP SECTION ENTRANCE ANIMATIONS (staggered)
-        --------------------------------------------------------- */
+        /* 9. GSAP SECTION ENTRANCE ANIMATIONS (staggered) */
         // About section bento cards stagger
         const aboutCards = document.querySelectorAll('.about .tilt-card');
         aboutCards.forEach((card, i) => {
@@ -1503,6 +1470,65 @@
         ScrollTrigger.refresh();
 
         } // end initPageAnimations
+
+        /* 
+           Contact form AJAX submission
+         */
+        const contactForm = document.querySelector('form[action*="contact.store"]');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalBtnHtml = submitBtn.innerHTML;
+
+                // Show loading state
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner spinner-sm mr-2"></span>Sending...';
+
+                const formData = new FormData(contactForm);
+                try {
+                    const response = await fetch(contactForm.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        // Show success toast
+                        const toast = document.querySelector('[data-toast-in]');
+                        if (toast) {
+                            toast.textContent = data.message;
+                            gsap.from(toast, { x: 60, opacity: 0, duration: 0.6, ease: 'power3.out' });
+                            gsap.to(toast, { opacity: 0, duration: 0.5, delay: 4, ease: 'power1.in' });
+                        }
+
+                        // Reset form
+                        contactForm.reset();
+
+                        // Reset button
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnHtml;
+
+                        // Show success alert
+                        alert(data.message);
+                    } else {
+                        throw new Error(data.message || 'Failed to send message');
+                    }
+                } catch (error) {
+                    // Show error
+                    alert('Error: ' + error.message);
+
+                    // Reset button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHtml;
+                }
+            });
+        }
     });
     </script>
 </body>

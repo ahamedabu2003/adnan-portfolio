@@ -18,6 +18,13 @@ class ContactController extends Controller
 
         ContactMessage::create($request->only('name', 'email', 'mobile', 'message'));
 
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Your message has been sent successfully!',
+            ]);
+        }
+
         return redirect()->route('home')->with('success', 'Your message has been sent successfully!');
     }
 }

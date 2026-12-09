@@ -26,8 +26,9 @@ class CvController extends Controller
             'cv_file' => 'required|file|mimes:pdf,doc,docx|max:5120',
         ]);
 
-        // Delete old CV if exists
-        $oldCv = Cv::latest()->first();
+        // Delete old CV if exists - use first() instead of latest() to avoid race condition
+        // since we're about to create a new one; keep only the most recent CV
+        $oldCv = Cv::first();
         if ($oldCv) {
             Storage::disk('public')->delete($oldCv->file_path);
             $oldCv->delete();

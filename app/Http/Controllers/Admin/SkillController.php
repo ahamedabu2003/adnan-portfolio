@@ -33,7 +33,7 @@ class SkillController extends Controller
 
     public function show(Skill $skill)
     {
-        return redirect()->route('admin.skills.index');
+        return view('admin.skills.show', compact('skill'));
     }
 
     public function edit(Skill $skill)
